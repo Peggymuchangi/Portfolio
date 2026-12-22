@@ -180,6 +180,25 @@
               </ul>
             </div>
           </article>
+          <article class="card">
+            <h3>Warehouse Supply to ERP: Automated Stock Synchronization</h3>
+            <p class="project-summary">Built an automated ETL pipeline that synchronizes stock levels from the Warehouse Supply workflow to the ERP every 30 minutes, replacing manual stock updates.</p>
+            <div class="project-details">
+              <p><strong>Overview:</strong> Stock levels were captured in the Warehouse Supply workflow, but it was not connected to the ERP. Stock had to be updated manually, duplicating data entry, introducing errors, and making changes difficult to trace.</p>
+              <p><strong>Approach:</strong> Built a self-restarting pipeline that extracts submitted stock levels, transforms them into structured records, and loads them into the ERP. The process follows <strong>TIMER &gt; create_stock &gt; update_stock &gt; START_WORKFLOW</strong> and returns to the timer, creating a continuous 30-minute cycle.</p>
+              <p><strong>SQL Design:</strong> Used SKU + warehouse as a composite business key and retained only the latest submission per key, ensuring that one stock value is loaded for each SKU and warehouse combination.</p>
+              <p><strong>Skills Demonstrated:</strong> ETL design, SQL transformation, data deduplication, ERP integration, micro-batch processing, workflow automation, inventory data management.</p>
+              <p><strong>Outcome:</strong></p>
+              <ul>
+                <li>Synchronizes ERP stock levels automatically every 30 minutes</li>
+                <li>Provides stakeholders with near real-time stock visibility</li>
+                <li>Keeps stock analysis dashboards aligned with the latest levels</li>
+                <li>Removes manual intervention between workflow submission and ERP update</li>
+                <li>Improves traceability by sourcing ERP updates from workflow submissions</li>
+                <li>Reduces re-entry mistakes and duplicate records</li>
+              </ul>
+            </div>
+          </article>
         </div>
       </section>
 
